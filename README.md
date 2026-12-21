@@ -5,8 +5,9 @@
 <!-- topics: v100 tesla-v100 sm70 volta ninfer llamacpp flash-attention split-d splitkv d256 cuda
      qwen3 attention-kernel prefill inference-optimization long-context llm-inference kernel -->
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](licenses/NInfer-LICENSE-Apache-2.0.txt)
-[![Kernel license: MIT](https://img.shields.io/badge/kernel%20license-MIT-green.svg)](licenses/sm70-attn-LICENSE-MIT.txt)
+[![License: MIT + NO CLAUDE](https://img.shields.io/badge/License-MIT%20%2B%20NO%20CLAUDE-red.svg)](LICENSE)
+[![Wiring: Apache-2.0](https://img.shields.io/badge/Wiring-Apache--2.0-blue.svg)](licenses/NInfer-LICENSE-Apache-2.0.txt)
+[![Kernel: BSD-3-Clause](https://img.shields.io/badge/Kernel-BSD--3--Clause-green.svg)](kernel/fattn-sm70-d256-kernel.cuh#L1-L24)
 [![GPU: Tesla V100 sm_70](https://img.shields.io/badge/GPU-Tesla%20V100%20sm__70-76b900.svg)](#)
 [![CUDA: 12.8](https://img.shields.io/badge/CUDA-12.8-76b900.svg)](#)
 
@@ -38,7 +39,7 @@
 
 | 组件 | 出处 | 许可 | 本仓库怎么处理 |
 |---|---|---|---|
-| **注意力内核本体**<br>`kernel/fattn-sm70-d256-kernel.cuh`（49,003 B） | [`fishlikeX/sm70-attn`](https://github.com/fishlikeX/sm70-attn)（1CatAI 的 llama.cpp 深分叉）<br>commit `707cf247c1beb5e7c701f47fe6f828c5b84b729d`（2026-09-22） | **MIT**（`LICENSE`：Copyright (c) 2023-2026 The ggml authors） | **字节未改**（SHA256 见下） |
+| **注意力内核本体**<br>`kernel/fattn-sm70-d256-kernel.cuh`（49,003 B） | [`fishlikeX/sm70-attn`](https://github.com/fishlikeX/sm70-attn)（1CatAI 的 llama.cpp 深分叉）<br>commit `707cf247c1beb5e7c701f47fe6f828c5b84b729d`（2026-09-22） | 文件头 **BSD-3-Clause**（© 2026 1CatAI）；上游仓库 **MIT**（Copyright (c) 2023-2026 The ggml authors） | **字节未改**（SHA256 见下） |
 | **宿主推理引擎** | [`Neroued/ninfer`](https://github.com/Neroued/ninfer)（★2,485） | **Apache-2.0** | 未附带源码；只提供接线说明 |
 | **V100 / sm_70 移植版** | 本机现役版本，**未公开**（见下"关于移植版"） | Apache-2.0（承自 NInfer） | 只提供接线片段 |
 | **接线代码**<br>`integration/gqa_attention_volta_splitd.cu`（18,072 B） | AI 在本机上写的，**本仓库首次公开** | Apache-2.0 | 完整提供 |
@@ -166,7 +167,8 @@ if (volta_splitd_requested()) {
 
 ### 许可
 
-- 内核：**MIT**（`fishlikeX/sm70-attn`）——见 `licenses/sm70-attn-LICENSE-MIT.txt`。
+- 本版本中 taskeee 的原创文档、测试和其他独立原创内容采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。不覆盖下列组件及第三方内容，也不撤销[早期版本已授予的 Apache-2.0 权利](https://github.com/taskeee/ninfer-v100-splitd-kernel/blob/b3dcaea937fe33286fe0bb13fa8ba61789a703a8/LICENSE)。
+- [内核文件头](kernel/fattn-sm70-d256-kernel.cuh#L1-L24)：**BSD-3-Clause**（1CatAI）；另保留 [sm70-attn 上游 MIT 声明](licenses/sm70-attn-LICENSE-MIT.txt)。
 - 接线代码：**Apache-2.0**（派生自 NInfer 的源码形态）。
 - 依赖闭包：**BSD-3-Clause**（NVIDIA CUTLASS/cute、flash-attention）——见 `licenses/`。
 - **不包含** NInfer 引擎源码本体；如需请去 [`Neroued/ninfer`](https://github.com/Neroued/ninfer)。
@@ -177,7 +179,7 @@ if (volta_splitd_requested()) {
 kernel/fattn-sm70-d256-kernel.cuh
   SHA256  f3a45709ed2c88bd466912e7c4e2855bec6226ca4fda918d17855fbe2cb1f71e
   size    49,003 B
-  source  fishlikeX/sm70-attn @ 707cf247c1beb5e7c701f47fe6f828c5b84b729d (MIT), byte-identical
+  source  fishlikeX/sm70-attn @ 707cf247c1beb5e7c701f47fe6f828c5b84b729d (file: BSD-3-Clause), byte-identical
 
 integration/gqa_attention_volta_splitd.cu
   size    18,072 B   (Apache-2.0, first published here)
@@ -323,8 +325,9 @@ cp kernel/fattn-sm70-d256-kernel.cuh third_party/llama_cpp_sm70_d256/
 
 ### License
 
-Kernel **MIT** (`fishlikeX/sm70-attn`), wiring code **Apache-2.0** (derived from NInfer's source form),
-bundled closure **BSD-3-Clause** (NVIDIA CUTLASS/cute, flash-attention). See `licenses/`.
+Original documentation, tests and other independent work by taskeee in this version use [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). This does not cover third-party materials or the components below, or revoke [Apache-2.0 rights already granted for earlier versions](https://github.com/taskeee/ninfer-v100-splitd-kernel/blob/b3dcaea937fe33286fe0bb13fa8ba61789a703a8/LICENSE).
+
+The [kernel header](kernel/fattn-sm70-d256-kernel.cuh#L1-L24) specifies **BSD-3-Clause** (1CatAI). The upstream [sm70-attn MIT notice](licenses/sm70-attn-LICENSE-MIT.txt) is retained separately. Wiring derived from NInfer retains [Apache-2.0](licenses/NInfer-LICENSE-Apache-2.0.txt). See [third-party notices](licenses/) for CUTLASS/cute and flash-attention.
 No NInfer engine source is redistributed here; get it from [`Neroued/ninfer`](https://github.com/Neroued/ninfer).
 
 ### Checksums
@@ -332,7 +335,7 @@ No NInfer engine source is redistributed here; get it from [`Neroued/ninfer`](ht
 ```
 kernel/fattn-sm70-d256-kernel.cuh
   SHA256  f3a45709ed2c88bd466912e7c4e2855bec6226ca4fda918d17855fbe2cb1f71e   (49,003 B)
-  source  fishlikeX/sm70-attn @ 707cf247c1beb5e7c701f47fe6f828c5b84b729d (MIT), byte-identical
+  source  fishlikeX/sm70-attn @ 707cf247c1beb5e7c701f47fe6f828c5b84b729d (file: BSD-3-Clause), byte-identical
 
 integration/gqa_attention_volta_splitd.cu
   18,072 B   (Apache-2.0, first published here)
